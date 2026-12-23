@@ -44,7 +44,7 @@ Normal operation also requires Supervisor configuration. TeslaMate and its dashb
 
 ```sh
 git rev-parse HEAD
-for image in teslamate/teslamate:4.5.0 teslamate/grafana:4.5.0 postgres:18.7-alpine; do
+for image in teslamate/teslamate:4.6.0 teslamate/grafana:4.5.0 postgres:18.7-alpine; do
   docker pull "$image"
   docker image inspect "$image" --format '{{json .RepoDigests}} {{json .Config.Labels}}'
 done
