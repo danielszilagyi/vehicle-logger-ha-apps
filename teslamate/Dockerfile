@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-FROM teslamate/teslamate:4.5.0
+FROM teslamate/teslamate:4.6.0
 LABEL org.opencontainers.image.title="Vehicle Logger" \
       org.opencontainers.image.description="Unofficial modified HAOS packaging" \
       org.opencontainers.image.source="https://github.com/danielszilagyi/vehicle-logger-ha-apps" \
