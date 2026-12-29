@@ -1,6 +1,9 @@
 # Changelog
 
-<!-- renovate-changelog: teslamate/teslamate:4.5.0 -->
+<!-- renovate-changelog: teslamate/teslamate:4.6.0 -->
+
+## 0.1.10
+- Update upstream image to `teslamate/teslamate:4.6.0`.
 
 ## 0.1.9
 - Remove redundant Supervisor defaults from the app configuration; behavior is unchanged.

@@ -1,6 +1,9 @@
 # Changelog
 
-<!-- renovate-changelog: teslamate/grafana:4.5.0 -->
+<!-- renovate-changelog: teslamate/grafana:4.6.0 -->
+
+## 0.1.8
+- Update upstream image to `teslamate/grafana:4.6.0`.
 
 ## 0.1.7
 - Remove redundant Supervisor defaults from the app configuration; behavior is unchanged.

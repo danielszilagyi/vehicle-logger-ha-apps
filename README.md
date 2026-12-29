@@ -84,7 +84,7 @@ PostgreSQL and Grafana persist under their respective /data directories. Include
 
 The apps are running on two independent HAOS installations, including a migrated production TeslaMate stack. PostgreSQL major-version migration, MQTT discovery and Grafana data migration have been exercised in real deployments.
 
-This is an independently maintained deployment method, not an officially supported installation method of the TeslaMate project. TeslaMate and Grafana are pinned to upstream release `4.5.0`; upgrades require an explicit base-image tag change and app version bump. PostgreSQL is pinned to an explicit minor release within major version 18. The apps declare amd64 and aarch64 support, subject to upstream image availability. Not every architecture, upgrade path or backup/restore scenario has been tested.
+This is an independently maintained deployment method, not an officially supported installation method of the TeslaMate project. TeslaMate and Grafana are pinned to upstream release `4.6.0`; upgrades require an explicit base-image tag change and app version bump. PostgreSQL is pinned to an explicit minor release within major version 18. The apps declare amd64 and aarch64 support, subject to upstream image availability. Not every architecture, upgrade path or backup/restore scenario has been tested.
 
 ## Dependency updates
 
