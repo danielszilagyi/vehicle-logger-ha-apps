@@ -1,5 +1,7 @@
 # Changelog
 
+<!-- renovate-changelog: postgres:18.7-alpine -->
+
 ## 0.2.3
 - Remove redundant Supervisor defaults from the app configuration; behavior is unchanged.
 

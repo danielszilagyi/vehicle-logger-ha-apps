@@ -30,9 +30,24 @@ def image(app, ref=None):
     return match.group(1)
 
 
+def validate_changelog(app, current_image, current_version):
+    changelog = read(f"{app}/CHANGELOG.md")
+    match = re.match(
+        r"# Changelog\n\n<!-- renovate-changelog: (\S+) -->\n\n## (\d+\.\d+\.\d+)\n",
+        changelog,
+    )
+    require(match, f"{app}: expected Renovate image marker and latest changelog heading")
+    require(match.group(1) == current_image, f"{app}: changelog image marker differs from Dockerfile")
+    require(tuple(map(int, match.group(2).split("."))) == current_version,
+            f"{app}: latest changelog heading differs from app version")
+    # Only the newest section can document a newly selected image.
+    return changelog[match.end():].split("\n## ", 1)[0]
+
+
 apps = ("teslamate", "grafana", "postgres")
 versions = {app: app_version(app) for app in apps}
 images = {app: image(app) for app in apps}
+latest_entries = {app: validate_changelog(app, images[app], versions[app]) for app in apps}
 
 tag = images["teslamate"].removeprefix("teslamate/teslamate:")
 require(re.fullmatch(r"\d+\.\d+\.\d+", tag), "Expected a stable upstream TeslaMate version")
@@ -41,7 +56,7 @@ sources = read("SOURCES.md")
 postgres_image = images["postgres"]
 require(re.fullmatch(r"postgres:18\.\d+-alpine", postgres_image), "Expected an explicit PostgreSQL 18 minor Alpine tag; major upgrades require manual review")
 require(f"| {postgres_image} |" in sources, "PostgreSQL source table differs from Dockerfile")
-require(f"for image in teslamate/teslamate:{tag} teslamate/grafana:{tag} {postgres_image};" in sources, "PostgreSQL source build example differs from Dockerfile")
+require(f"for image in teslamate/teslamate:{tag} teslamate/grafana:{tag} {postgres_image};" in sources, "Source build example differs from Dockerfiles")
 require(all(ref == postgres_image for ref in re.findall(r"postgres:\d+(?:\.\d+)?-alpine\b", sources)), "Stale PostgreSQL image reference in SOURCES.md")
 for reference in (
     f"teslamate/teslamate:{tag}",
@@ -69,6 +84,9 @@ if base:
         previous = app_version(app, base)
         current = versions[app]
         require(current >= previous, f"{app}: version decreased")
+        if images[app] != image(app, base):
+            require(images[app] in latest_entries[app],
+                    f"{app}: latest changelog entry must mention the new image {images[app]}")
         # Any runtime packaging change must be published as an app update.
         changed = subprocess.check_output(
             ["git", "diff", "--name-only", base, "HEAD", "--", f"{app}/"],
