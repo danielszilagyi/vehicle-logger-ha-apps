@@ -1,5 +1,7 @@
 # Changelog
 
+<!-- renovate-changelog: teslamate/grafana:4.5.0 -->
+
 ## 0.1.7
 - Remove redundant Supervisor defaults from the app configuration; behavior is unchanged.
 - Mark the database readiness retry loop variable as intentionally unused.

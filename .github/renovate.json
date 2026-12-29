@@ -12,9 +12,10 @@
   "pinDigests": false,
   "packageRules": [
     {
-      "description": "Update both upstream TeslaMate images together and increment independent HA app versions",
+      "description": "Update both upstream TeslaMate images and changelogs together and increment independent HA app versions",
       "matchManagers": [
-        "dockerfile"
+        "dockerfile",
+        "custom.regex"
       ],
       "matchPackageNames": [
         "teslamate/teslamate",
@@ -22,11 +23,13 @@
       ],
       "matchFileNames": [
         "teslamate/Dockerfile",
-        "grafana/Dockerfile"
+        "grafana/Dockerfile",
+        "teslamate/CHANGELOG.md",
+        "grafana/CHANGELOG.md"
       ],
       "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$/",
       "groupName": "TeslaMate upstream images",
-      "minimumGroupSize": 2,
+      "minimumGroupSize": 4,
       "separateMajorMinor": false,
       "bumpVersions": [
         {
@@ -50,21 +53,111 @@
           "bumpType": "patch"
         },
         {
-          "name": "Sync upstream source references",
+          "name": "Sync TeslaMate source table image",
           "filePatterns": [
             "SOURCES.md"
           ],
           "matchStrings": [
-            "\\| teslamate/teslamate:(?<version>\\d+\\.\\d+\\.\\d+) \\|",
-            "\\| teslamate/grafana:(?<version>\\d+\\.\\d+\\.\\d+) \\|",
-            "\\| teslamate/teslamate:[^\\s]+ \\| https://github.com/teslamate-org/teslamate/tree/v(?<version>\\d+\\.\\d+\\.\\d+)",
-            "\\| teslamate/grafana:[^\\s]+ \\| https://github.com/teslamate-org/teslamate/tree/v(?<version>\\d+\\.\\d+\\.\\d+)",
-            "releases/tag/v(?<version>\\d+\\.\\d+\\.\\d+)",
-            "blob/v(?<version>\\d+\\.\\d+\\.\\d+)/LICENSE",
-            "blob/v(?<version>\\d+\\.\\d+\\.\\d+)/NOTICE",
-            "blob/v(?<version>\\d+\\.\\d+\\.\\d+)/TRADEMARK\\.md",
-            "pinned to release (?<version>\\d+\\.\\d+\\.\\d+)",
-            "for image in teslamate/teslamate:(?<version>\\d+\\.\\d+\\.\\d+)",
+            "\\| teslamate/teslamate:(?<version>\\d+\\.\\d+\\.\\d+) \\|"
+          ],
+          "bumpType": "sync"
+        },
+        {
+          "name": "Sync Grafana source table image",
+          "filePatterns": [
+            "SOURCES.md"
+          ],
+          "matchStrings": [
+            "\\| teslamate/grafana:(?<version>\\d+\\.\\d+\\.\\d+) \\|"
+          ],
+          "bumpType": "sync"
+        },
+        {
+          "name": "Sync TeslaMate source table link",
+          "filePatterns": [
+            "SOURCES.md"
+          ],
+          "matchStrings": [
+            "\\| teslamate/teslamate:[^\\s]+ \\| https://github.com/teslamate-org/teslamate/tree/v(?<version>\\d+\\.\\d+\\.\\d+)"
+          ],
+          "bumpType": "sync"
+        },
+        {
+          "name": "Sync Grafana source table link",
+          "filePatterns": [
+            "SOURCES.md"
+          ],
+          "matchStrings": [
+            "\\| teslamate/grafana:[^\\s]+ \\| https://github.com/teslamate-org/teslamate/tree/v(?<version>\\d+\\.\\d+\\.\\d+)"
+          ],
+          "bumpType": "sync"
+        },
+        {
+          "name": "Sync upstream release link",
+          "filePatterns": [
+            "SOURCES.md"
+          ],
+          "matchStrings": [
+            "releases/tag/v(?<version>\\d+\\.\\d+\\.\\d+)"
+          ],
+          "bumpType": "sync"
+        },
+        {
+          "name": "Sync upstream LICENSE link",
+          "filePatterns": [
+            "SOURCES.md"
+          ],
+          "matchStrings": [
+            "blob/v(?<version>\\d+\\.\\d+\\.\\d+)/LICENSE"
+          ],
+          "bumpType": "sync"
+        },
+        {
+          "name": "Sync upstream NOTICE link",
+          "filePatterns": [
+            "SOURCES.md"
+          ],
+          "matchStrings": [
+            "blob/v(?<version>\\d+\\.\\d+\\.\\d+)/NOTICE"
+          ],
+          "bumpType": "sync"
+        },
+        {
+          "name": "Sync upstream trademark link",
+          "filePatterns": [
+            "SOURCES.md"
+          ],
+          "matchStrings": [
+            "blob/v(?<version>\\d+\\.\\d+\\.\\d+)/TRADEMARK\\.md"
+          ],
+          "bumpType": "sync"
+        },
+        {
+          "name": "Sync upstream release prose",
+          "filePatterns": [
+            "SOURCES.md"
+          ],
+          "matchStrings": [
+            "pinned to release (?<version>\\d+\\.\\d+\\.\\d+)"
+          ],
+          "bumpType": "sync"
+        },
+        {
+          "name": "Sync TeslaMate build example image",
+          "filePatterns": [
+            "SOURCES.md"
+          ],
+          "matchStrings": [
+            "for image in teslamate/teslamate:(?<version>\\d+\\.\\d+\\.\\d+)"
+          ],
+          "bumpType": "sync"
+        },
+        {
+          "name": "Sync Grafana build example image",
+          "filePatterns": [
+            "SOURCES.md"
+          ],
+          "matchStrings": [
             "for image in teslamate/teslamate:[^\\s]+ teslamate/grafana:(?<version>\\d+\\.\\d+\\.\\d+)"
           ],
           "bumpType": "sync"
@@ -78,23 +171,36 @@
             "pinned to upstream release `(?<version>\\d+\\.\\d+\\.\\d+)`"
           ],
           "bumpType": "sync"
+        },
+        {
+          "name": "Bump first changelog heading",
+          "filePatterns": [
+            "teslamate/CHANGELOG.md",
+            "grafana/CHANGELOG.md"
+          ],
+          "matchStrings": [
+            "\\n## (?<version>\\d+\\.\\d+\\.\\d+)\\n"
+          ],
+          "bumpType": "patch"
         }
       ],
       "prBodyNotes": [
-        "Confirm both Dockerfiles use the same release; check both HA app version increments and SOURCES.md links.",
-        "CI verifies upstream NOTICE and LICENSE against the pinned release. Add changelog entries if appropriate and review release notes before manually merging minor or major releases."
+        "Confirm both Dockerfiles use the same release; check both HA app version increments, changelog entries and SOURCES.md links.",
+        "CI verifies upstream NOTICE and LICENSE against the pinned release. Review upstream release notes for migration or compatibility changes."
       ]
     },
     {
-      "description": "Track PostgreSQL 18 minor releases independently; major upgrades require a planned migration",
+      "description": "Track PostgreSQL 18 minor releases with the database changelog; major upgrades require a planned migration",
       "matchManagers": [
-        "dockerfile"
+        "dockerfile",
+        "custom.regex"
       ],
       "matchPackageNames": [
         "postgres"
       ],
       "matchFileNames": [
-        "postgres/Dockerfile"
+        "postgres/Dockerfile",
+        "postgres/CHANGELOG.md"
       ],
       "allowedVersions": "/^18\\.\\d+-alpine$/",
       "automerge": true,
@@ -110,25 +216,47 @@
           "bumpType": "patch"
         },
         {
-          "name": "Sync database source references",
+          "name": "Sync database source table image",
           "filePatterns": [
             "SOURCES.md"
           ],
           "matchStrings": [
-            "\\| postgres:(?<version>18\\.\\d+-alpine) \\|",
-            "for image in teslamate/teslamate:[^\\s]+ teslamate/grafana:[^\\s]+ postgres:(?<version>18\\.\\d+-alpine)"
+            "\\| postgres:(?<version>18\\.\\d+)-alpine \\|"
           ],
           "bumpType": "sync"
+        },
+        {
+          "name": "Sync database build example image",
+          "filePatterns": [
+            "SOURCES.md"
+          ],
+          "matchStrings": [
+            "for image in teslamate/teslamate:[^\\s]+ teslamate/grafana:[^\\s]+ postgres:(?<version>18\\.\\d+)-alpine"
+          ],
+          "bumpType": "sync"
+        },
+        {
+          "name": "Bump first database changelog heading",
+          "filePatterns": [
+            "postgres/CHANGELOG.md"
+          ],
+          "matchStrings": [
+            "\\n## (?<version>\\d+\\.\\d+\\.\\d+)\\n"
+          ],
+          "bumpType": "patch"
         }
       ],
       "prBodyNotes": [
-        "PostgreSQL 18 minor releases do not require a major-version migration. Review upstream release notes, ensure the HA app version was incremented, and add a changelog entry if appropriate."
-      ]
+        "PostgreSQL 18 minor releases do not require a major-version migration. Review upstream release notes and confirm the database app version and changelog entry."
+      ],
+      "groupName": "PostgreSQL 18 image",
+      "minimumGroupSize": 2
     },
     {
       "description": "Allow routine patch releases after required CI is configured",
       "matchManagers": [
-        "dockerfile"
+        "dockerfile",
+        "custom.regex"
       ],
       "matchPackageNames": [
         "teslamate/teslamate",
@@ -165,6 +293,22 @@
       "datasourceTemplate": "github-runners",
       "versioningTemplate": "docker",
       "depTypeTemplate": "github-runner"
+    },
+    {
+      "customType": "regex",
+      "description": "Prepend an image update entry to the affected app changelog; the grouped bumpVersions rule increments its first heading",
+      "managerFilePatterns": [
+        "teslamate/CHANGELOG.md",
+        "grafana/CHANGELOG.md",
+        "postgres/CHANGELOG.md"
+      ],
+      "matchStrings": [
+        "<!-- renovate-changelog: (?<depName>teslamate/teslamate|teslamate/grafana|postgres):(?<currentValue>[^\\s]+) -->\\n\\n## \\d+\\.\\d+\\.\\d+\\n"
+      ],
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker",
+      "depTypeTemplate": "final",
+      "autoReplaceStringTemplate": "<!-- renovate-changelog: {{{depName}}}:{{{newValue}}} -->\n\n{{{replace \"^[^#]*\" \"\" replaceString}}}- Update upstream image to `{{{depName}}}:{{{newValue}}}`.\n\n{{{replace \"^[^#]*\" \"\" replaceString}}}"
     }
   ]
 }
